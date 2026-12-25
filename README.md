@@ -1,9 +1,12 @@
 # Xinux
 
+> [!WARNING]
+> **不稳定版本，仅供学习与实验。** 遇到崩溃、启动失败、画面异常、数据丢失都属于正常现象，当前代码没有经过充分测试，不要用于任何实际场景，也不要当作安全系统使用。
+
 **一套从零手写、不基于 Linux 内核的 x86_64 操作系统。**
 自带内核、安全模型、启动验证、驱动框架、图形桌面和中文用户界面 —— 在 QEMU 里真实引导，串口打印 `XINUX: boot ok`。
 
-![status](https://img.shields.io/badge/status-boot%20ok-4F9F6B)
+![status](https://img.shields.io/badge/status-unstable%20draft-E05252)
 ![arch](https://img.shields.io/badge/arch-x86__64%20%C2%B7%20i686%20%C2%B7%20aarch64%20%C2%B7%20riscv64-2C3140)
 ![lang](https://img.shields.io/badge/C11%20%C2%B7%20ASM%20%C2%B7%20Rust%20no__std%20%C2%B7%20C%2B%2B20-E3A72F)
 ![checks](https://img.shields.io/badge/self--test-92%20checks%20passed-12141A)
