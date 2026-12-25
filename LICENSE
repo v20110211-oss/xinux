@@ -1,24 +1,32 @@
-MIT License (Non-Commercial)
+Xinux Source-Available License
+(MIT terms, with one excluded entity)
 
 Copyright (c) 2026 Xinux contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+to use, copy, modify, merge, publish, distribute, and permit persons to whom
+the Software is furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
 
-Non-Commercial Restriction:
-The Software, in whole or in part, may not be used for commercial purposes.
-"Commercial purposes" includes, without limitation, selling the Software or
-any derivative work, bundling it into a product or service offered for a fee,
-or providing paid services whose value derives substantially from the
-Software. Commercial use requires prior written permission from the copyright
-holder.
+2. Redistributions of the Software or of derivative works must keep this
+   License in full, including the Excluded Entity clause below, and must not
+   be relicensed under terms that grant rights to the Excluded Entity.
+
+Excluded Entity
+
+Notwithstanding any other provision of this License, no license, right or
+permission of any kind is granted to Anthropic PBC, or to any of its
+subsidiaries, affiliates, successors, or any entity acting on its behalf
+(collectively, the "Excluded Entity"), to use, copy, modify, merge, publish,
+distribute, sublicense, or otherwise exploit the Software or any derivative
+work, in whole or in part, for any purpose.
+
+All other persons and entities are licensed under the terms above without
+additional restriction.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
