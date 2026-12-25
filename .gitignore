@@ -1,0 +1,36 @@
+# ---- 构建产物 ----
+build/
+out/
+*.o
+*.a
+*.so
+*.elf
+*.bin
+*.img
+*.iso
+*.map
+
+# ---- 自建交叉工具链 ----
+sysroot/
+toolchain/
+*.tar.xz
+*.tar.gz
+
+# ---- Rust ----
+target/
+**/target/
+Cargo.lock
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- 日志与临时文件 ----
+*.log
+*.tmp
+core
+core.*
