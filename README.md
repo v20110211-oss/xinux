@@ -7,7 +7,7 @@
 ![arch](https://img.shields.io/badge/arch-x86__64%20%C2%B7%20i686%20%C2%B7%20aarch64%20%C2%B7%20riscv64-2C3140)
 ![lang](https://img.shields.io/badge/C11%20%C2%B7%20ASM%20%C2%B7%20Rust%20no__std%20%C2%B7%20C%2B%2B20-E3A72F)
 ![checks](https://img.shields.io/badge/self--test-92%20checks%20passed-12141A)
-![docs](https://img.shields.io/badge/spec-36%20documents-1A1D26)
+![docs](https://img.shields.io/badge/spec-35%20documents-1A1D26)
 ![license](https://img.shields.io/badge/license-MIT-2C3140)
 
 ---
@@ -43,7 +43,7 @@ Xinux 是一套独立操作系统，不是 Linux 的发行版，也不是「套�
 
 ### 为什么写它
 
-主流内核的很多结构性问题（fd 复用、审计默认关闭、驱动全在内核态、容器残留靠人肉排查）是历史包袱，改不动。Xinux 把这些问题在第一天就写进架构：句柄带世代号、能力账本默认开启、驱动分三档信任级、沙箱销毁后强制交叉核查。这些点见 [安全模型](#安全模型) 与 [`spec/91-反超路线-BeyondLinux.md`](spec/91-反超路线-BeyondLinux.md)。
+Xinux 的出发点不是性能和功能数量，而是把几项系统设计取舍重新做一遍：句柄带世代号、能力账本默认开启、驱动分三档信任级、沙箱销毁后强制交叉核查。这些机制在这里是基础结构，而不是后期补丁。具体实现见 [安全模型](#安全模型)。
 
 ---
 
@@ -292,7 +292,7 @@ xinux/
 ├── tests/             单元测试与主机侧联调
 ├── tools/             build / mkiso / check / test / 工具链脚本
 ├── userland/          用户程序源码与 hello.elf
-├── spec/              36 篇冻结设计文档
+├── spec/              35 篇冻结设计文档
 ├── build/x86_64/      已构建产物（xinux.elf、xinux-x86_64.iso）
 ├── ROADMAP.md         现状、验证方式与优化路线
 └── STATUS.md          某次阶段交付的工程现状快照
@@ -364,7 +364,7 @@ xinux/
 
 ## 设计文档
 
-`spec/` 下 36 篇，逐子系统冻结接口后再联合集成。每篇必须包含：目标与边界、外部接口（可编译头文件）、状态机、数据结构与不变量、错误模型、测试点、跨子系统契约、未决项。
+`spec/` 下 35 篇，逐子系统冻结接口后再联合集成。每篇必须包含：目标与边界、外部接口（可编译头文件）、状态机、数据结构与不变量、错误模型、测试点、跨子系统契约、未决项。
 
 | 分组 | 文档 |
 |---|---|
@@ -374,7 +374,7 @@ xinux/
 | 存储与驱动 | `10 G9 VFS`、`14 G10 XDK`、`29 第三方代码引入`、`90 驱动适配` |
 | 网络与图形 | `16 G13 XNS`、`28 G13b XNET`、`13 G12 图形`、`33 图形层与桌面视觉`、`22/23 开机动画` |
 | 用户空间 | `17 G14 启动验证与用户空间`、`32 用户态入口`、`18 G15 浏览器`、`30 XWebEngine` |
-| 集成与展望 | `17 XTest`、`26 多架构矩阵`、`21 规模与模块清单`、`31 真实 QEMU 引导记录`、`91 反超路线` |
+| 集成与展望 | `17 XTest`、`26 多架构矩阵`、`21 规模与模块清单`、`31 真实 QEMU 引导记录` |
 
 ---
 
@@ -397,7 +397,3 @@ xinux/
 - [xv6](https://github.com/mit-pdos/xv6-riscv)：教学内核的结构参考
 - [OSDev Wiki](https://wiki.osdev.org)：引导、分页、VBE 的公共知识来源
 - [littlefs](https://github.com/littlefs-project/littlefs)、[LZ4](https://github.com/lz4/lz4)：可靠的底层组件
-
----
-
-*Xinux · 一套自己写的操作系统 · 先把正确做对，再谈性能*
