@@ -11,7 +11,7 @@
 ![lang](https://img.shields.io/badge/C11%20%C2%B7%20ASM%20%C2%B7%20Rust%20no__std%20%C2%B7%20C%2B%2B20-E3A72F)
 ![checks](https://img.shields.io/badge/self--test-92%20checks%20passed-12141A)
 ![docs](https://img.shields.io/badge/spec-35%20documents-1A1D26)
-![license](https://img.shields.io/badge/license-MIT-2C3140)
+![license](https://img.shields.io/badge/license-MIT%20NC-E3A72F)
 
 ---
 
@@ -391,7 +391,9 @@ xinux/
 
 第三方代码保留原始版权声明，构建时单独用 `-w` 编译，不做改动。
 
-**本仓库自身采用 [MIT 许可证](LICENSE)**，可自由使用、修改与再分发，需保留版权声明。第三方组件仍遵循各自许可证。
+**本仓库采用 [MIT + 非商业限制（MIT NC）](LICENSE)**：可以自由使用、修改、分发，但不得用于商业用途，商业授权需事先取得作者书面许可。第三方组件（littlefs、LZ4、xv6）仍遵循各自许可证。
+
+> 说明：带非商业限制的协议不属于 OSI 认可的开源协议，GitHub 会把它识别为「Other」而不是 MIT。
 
 ---
 
