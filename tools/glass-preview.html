@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Xinux 桌面视觉预览 —— Liquid Glass（仿 iOS 玻璃材质）
+     用途：在真机/浏览器里校验玻璃观感；样式变量与 tree/user/include/xui/xui.hpp
+     的 GlassTokens 一一对应，由 tools/glass-token-check.c 做数值比对。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xinux 桌面预览 · Liquid Glass</title>
+<style>
+:root{
+  --radius-lg:34px;
+  --radius-md:22px;
+  --radius-sm:14px;
+  --blur:24px;
+  --blur-low:12px;
+  --tint-light:rgba(255,255,255,0.14);
+  --tint-dark:rgba(20,20,22,0.42);
+  --border:rgba(255,255,255,0.28);
+  --border-hc:rgba(255,255,255,0.50);
+  --sat:1.08;
+  --refract:2px;
+  --refract-band:6px;
+  --spec-top:0.12;
+  --shadow:0 18px 48px rgba(0,0,0,0.28);
+  --shadow-offset-y:18px;
+  --press-scale:0.965;
+  --dur-tap:180ms;
+  --dur-open:340ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,"SF Pro Text","PingFang SC",system-ui,sans-serif;
+  color:#fff;overflow:hidden;
+  background:linear-gradient(160deg,#1b2a4a 0%,#243b6b 35%,#3d4f8a 62%,#7a5b8f 100%);
+}
+/* 壁纸：多层光斑，用来展示玻璃对背景的染色与折射 */
+.wall{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wall i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.w1{width:52vmin;height:52vmin;left:-6vmin;top:6vmin;background:#4f7cff}
+.w2{width:44vmin;height:44vmin;right:-8vmin;top:22vmin;background:#ff6ba8}
+.w3{width:38vmin;height:38vmin;left:20vmin;bottom:-6vmin;background:#31d6b1}
+.w4{width:30vmin;height:30vmin;right:10vmin;bottom:8vmin;background:#ffd166}
+
+.stage{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
+       align-items:center;justify-content:center;gap:18px;padding:24px}
+
+/* ---- 玻璃基类：分层顺序 模糊 → 饱和 → 折射 → 着色 → 描边 → 高光 → 内容 → 阴影 ---- */
+.glass{
+  position:relative;
+  border-radius:var(--radius-md);
+  background:var(--tint-light);
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  isolation:isolate;
+  overflow:hidden;
+  transition:transform var(--dur-tap) cubic-bezier(.34,1.3,.64,1);
+}
+/* 顶部高光带（液面反射） */
+.glass::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:32%;
+  background:linear-gradient(to bottom,
+    rgba(255,255,255,var(--spec-top)) 0%,
+    rgba(255,255,255,0) 100%);
+  pointer-events:none;
+}
+/* 边缘折射带：内侧位移采样近似 */
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),
+             inset 0 -1px 0 rgba(255,255,255,.10),
+             inset 0 0 var(--refract-band) rgba(255,255,255,.06);
+}
+.glass:active{transform:scale(var(--press-scale))}
+
+.panel{padding:18px 22px;min-width:min(78vw,520px)}
+.panel h2{font-size:17px;font-weight:600;letter-spacing:.01em;margin-bottom:4px}
+.panel p{font-size:13px;opacity:.78;line-height:1.5}
+
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.chip{
+  padding:10px 16px;border-radius:var(--radius-sm);font-size:13px;
+  background:var(--tint-light);border:1px solid var(--border);
+  backdrop-filter:blur(var(--blur-low)) saturate(var(--sat));
+  -webkit-backdrop-filter:blur(var(--blur-low)) saturate(var(--sat));
+}
+.chip.dark{background:var(--tint-dark)}
+
+/* 控制中心：大面板 */
+.cc{
+  border-radius:var(--radius-lg);padding:16px;width:min(84vw,560px);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.tile{
+  aspect-ratio:1;border-radius:var(--radius-sm);display:grid;place-items:center;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+  font-size:11px;text-align:center;
+}
+.tile.on{background:rgba(255,255,255,.86);color:#111}
+
+/* Dock */
+.dock{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;
+  display:flex;gap:14px;padding:12px 16px;border-radius:var(--radius-lg);
+  background:var(--tint-light);border:1px solid var(--border);
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  box-shadow:var(--shadow);
+}
+.dock i{
+  width:46px;height:46px;border-radius:var(--radius-sm);display:block;
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.55));
+  transition:transform var(--dur-open) cubic-bezier(.34,1.45,.64,1);
+}
+.dock i:hover{transform:translateY(-6px) scale(1.06)}
+
+/* 暗色玻璃 */
+.dark-glass{background:var(--tint-dark);border-color:rgba(255,255,255,.18)}
+
+/* 降级：无 backdrop-filter 或低性能档 → 纯色 + 描边（对应 GlassQuality::Fallback） */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.chip,.dock{background:rgba(20,20,22,.90);border-color:rgba(255,255,255,.35)}
+}
+
+/* 高对比度（对应 Accessibility.high_contrast） */
+body.hc .glass,body.hc .chip,body.hc .dock{
+  background:rgba(20,20,22,.60);border-color:var(--border-hc);
+}
+/* 减弱动态（对应 Accessibility.reduce_motion） */
+body.rm .glass:active{transform:none}
+body.rm .dock i:hover{transform:none}
+
+footer{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:11px;
+       opacity:.5;padding:6px;z-index:0}
+</style>
+</head>
+<body>
+<div class="wall"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i></div>
+
+<div class="stage">
+  <div class="glass panel">
+    <h2>Xinux · Liquid Glass</h2>
+    <p>玻璃面板：模糊 σ=24，饱和度 +8%，边缘折射 2px，顶部高光 12%。下面这些数值与
+       <code>xui.hpp</code> 的 GlassTokens 完全一致。</p>
+  </div>
+
+  <div class="row">
+    <div class="chip">浅色玻璃</div>
+    <div class="chip dark">暗色玻璃</div>
+    <div class="chip">圆角 14 / 22 / 34</div>
+  </div>
+
+  <div class="glass cc">
+    <div class="tile on">Wi-Fi</div>
+    <div class="tile on">蓝牙</div>
+    <div class="tile">飞行</div>
+    <div class="tile">勿扰</div>
+    <div class="tile">亮度</div>
+    <div class="tile">音量</div>
+    <div class="tile">专注</div>
+    <div class="tile">投屏</div>
+  </div>
+
+  <div class="glass dark-glass panel" style="max-width:520px">
+    <h2 style="font-size:15px">暗色玻璃 · 后台任务</h2>
+    <p>tint 0.42 黑，描边 0.18 白；在深色壁纸上仍保持内容可读。</p>
+  </div>
+</div>
+
+<div class="dock"><i></i><i></i><i></i><i></i><i></i></div>
+<footer>点击「高对比度 / 减弱动态」按钮可切换无障碍档位</footer>
+
+<script>
+// 预览交互：模拟无障碍开关（与 xui.hpp Accessibility 对应）
+const bar = document.createElement('div');
+bar.style.cssText = 'position:fixed;top:14px;right:14px;z-index:3;display:flex;gap:8px';
+for (const [label, cls] of [['高对比度', 'hc'], ['减弱动态', 'rm']]) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.style.cssText = 'font:12px/1.6 -apple-system,sans-serif;padding:6px 10px;border-radius:10px;' +
+                    'border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);' +
+                    'color:#fff;backdrop-filter:blur(12px)';
+  b.onclick = () => document.body.classList.toggle(cls);
+  bar.appendChild(b);
+}
+document.body.appendChild(bar);
+</script>
+</body>
+</html>

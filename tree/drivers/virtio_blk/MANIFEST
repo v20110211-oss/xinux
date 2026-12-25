@@ -1,0 +1,13 @@
+# virtio-blk 驱动来源
+vendor:      OASIS（虚拟化 I/O 规范组织）
+spec_name:   Virtual I/O Device (VIRTIO) Version 1.0
+spec_url:    https://docs.oasis-open.org/virtio/virtio/v1.0/cs04/virtio-v1.0-cs04.html
+source_url:  本仓自研实现（按规范实现，未复制任何厂商或 Linux 源码）
+version:     1.0（规范版本）/ 驱动 rev 1
+license:     本仓自有许可
+sha256:      待发布时计算并填入
+osif_files:  无（直接基于 XDK/XMM/XHAL 编写，不含厂商代码）
+notes:       |
+  * 只实现 Legacy PCI 接口（QUEUE_PFN），现代 MMIO 接口留待 G10 迭代。
+  * 不支持间接描述符与多队列。
+  * DMA 地址当前按恒等映射处理；接入 IOMMU 后必须改为 xhal_dma_map。

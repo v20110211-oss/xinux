@@ -1,0 +1,15 @@
+[package]
+name = "xac_core"
+version = "0.1.0"
+edition = "2021"
+description = "Xinux 能力与安全标签判定核心（no_std staticlib）"
+
+[lib]
+crate-type = ["staticlib"]
+path = "src/lib.rs"
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1

@@ -2,6 +2,7 @@
 build/
 out/
 *.o
+*.o.tmp
 *.a
 *.so
 *.elf
@@ -9,6 +10,7 @@ out/
 *.img
 *.iso
 *.map
+*.sym
 
 # ---- 自建交叉工具链 ----
 sysroot/
@@ -25,6 +27,7 @@ Cargo.lock
 .idea/
 .vscode/
 *.swp
+*.swo
 *~
 .DS_Store
 Thumbs.db
@@ -32,5 +35,6 @@ Thumbs.db
 # ---- 日志与临时文件 ----
 *.log
 *.tmp
+*.pid
 core
 core.*
